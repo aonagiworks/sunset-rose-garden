@@ -3,10 +3,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const canvas = document.getElementById('gardenCanvas');
   const ctx = canvas.getContext('2d');
 
-  // App State
   let flowers = [];
-  let activeMode = 'fountain'; // default: AIR TERJUN
-  let activeSpecies = 'rose';  // default: MAWAR MERAH
+  let activeMode = 'fountain';
+  let activeSpecies = 'rose';
   let sizeMultiplier = 1.0;
   let isMouseDown = false;
   let lastX = 0;
@@ -14,7 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let autoMeadowInterval = null;
   let totalFlowerCount = 0;
 
-  // DOM Elements
   const uiOverlay = document.getElementById('uiOverlay');
   const btnShowUI = document.getElementById('btnShowUI');
   const btnHideUI = document.getElementById('btnHideUI');
@@ -26,78 +24,47 @@ document.addEventListener('DOMContentLoaded', () => {
   const hintTextEl = document.getElementById('hintText');
   const windSlider = document.getElementById('windSlider');
   const sizeSlider = document.getElementById('sizeSlider');
-
-  // --- MUSIC (About You — The 1975) ---
-  let ytPlayer = null;
-  let musicOn = false;
-  const musicChip = document.getElementById('musicChip');
-  const musicLabel = document.getElementById('musicLabel');
   const startOverlay = document.getElementById('startOverlay');
   const startBtn = document.getElementById('startBtn');
+  const bgMusic = document.getElementById('bgMusic');
+
+  let musicOn = false;
 
   function startMusic() {
     if (musicOn) return;
-    musicOn = true;
-    if (window.YT && ytPlayer && typeof ytPlayer.playVideo === 'function') {
-      ytPlayer.playVideo();
-    } else if (window.YT && typeof window.YT.Player === 'function') {
-      ytPlayer = new YT.Player('yt-player', {
-        events: {
-          onReady: (e) => e.target.playVideo()
-        }
-      });
-    } else {
-      // fallback: inject autoplay iframe
-      const div = document.createElement('div');
-      div.style.cssText = 'position:fixed;bottom:10px;right:10px;width:1px;height:1px;opacity:0;pointer-events:none;z-index:9999';
-      div.innerHTML = '<iframe width="1" height="1" src="https://www.youtube.com/embed/tGv7CUutzqU?autoplay=1&playsinline=1" frameborder="0" allow="autoplay"></iframe>';
-      document.body.appendChild(div);
-    }
-    updateMusicUI();
+    bgMusic.volume = 0.35;
+    bgMusic.play().then(() => {
+      musicOn = true;
+    }).catch(() => {
+      musicOn = false;
+    });
   }
 
   function toggleMusic() {
     if (!musicOn) {
       startMusic();
-      return;
+    } else {
+      bgMusic.pause();
+      musicOn = false;
     }
-    musicOn = false;
-    if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo();
-    updateMusicUI();
   }
 
-  function updateMusicUI() {
-    musicChip.classList.toggle('paused', !musicOn);
-    musicLabel.textContent = musicOn ? 'About You — The 1975' : 'About You (pause)';
-  }
-
-  if (musicChip) musicChip.addEventListener('click', toggleMusic);
-
-  function onYouTubeIframeAPIReady() {
-    ytPlayer = new YT.Player('yt-player', {
-      events: {
-        onReady: (e) => {
-          e.target.setVolume(60);
-          if (musicOn) e.target.playVideo();
-        }
-      }
-    });
-  }
-  window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
-
-  // Start overlay button = first user gesture → music autoplay
+  // Start button = first gesture → unlock + play
   startBtn.addEventListener('click', () => {
     startOverlay.style.opacity = '0';
     setTimeout(() => startOverlay.style.display = 'none', 500);
     startMusic();
   });
 
-  // Also unlock music on ANY first pointer interaction
+  // Also unlock on any first interaction
+  let musicUnlocked = false;
   window.addEventListener('pointerdown', () => {
-    if (startOverlay.style.display === 'none' && !musicOn) startMusic();
+    if (!musicUnlocked) {
+      musicUnlocked = true;
+      if (!musicOn) startMusic();
+    }
   }, { once: false });
 
-  // --- Canvas ---
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = window.innerWidth * dpr;
@@ -155,7 +122,6 @@ document.addEventListener('DOMContentLoaded', () => {
     isMouseDown = false;
   });
 
-  // --- UI Controls ---
   document.querySelectorAll('.mode-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.mode-btn').forEach((b) => b.classList.remove('active'));
@@ -186,10 +152,10 @@ document.addEventListener('DOMContentLoaded', () => {
       clearInterval(autoMeadowInterval);
       autoMeadowInterval = null;
       btnAutoMeadow.classList.remove('btn-glow');
-      btnAutoMeadow.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> <span>Hujan Otomatis</span>';
+      btnAutoMeadow.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> <span>Auto</span>';
     } else {
       btnAutoMeadow.classList.add('btn-glow');
-      btnAutoMeadow.innerHTML = '<i class="fa-solid fa-pause"></i> <span>Hentikan Hujan</span>';
+      btnAutoMeadow.innerHTML = '<i class="fa-solid fa-pause"></i> <span>Stop</span>';
       autoMeadowInterval = setInterval(() => {
         const randomX = Math.random() * window.innerWidth;
         const randomY = Math.random() * (window.innerHeight * 0.7) + (window.innerHeight * 0.2);
@@ -206,7 +172,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   btnAudioToggle.addEventListener('click', () => {
-    const isMuted = window.soundEngine.toggleMute();
+    toggleMusic();
+    const isMuted = !musicOn;
     if (isMuted) {
       btnAudioToggle.classList.add('muted');
       btnAudioToggle.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
@@ -256,7 +223,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   updateHintText();
 
-  // --- Animation Loop ---
   function animate() {
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
