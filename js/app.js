@@ -1,4 +1,4 @@
-/* Sunset Rose — Minimal: fountain + rose only + music toggle */
+/* Sunset Rose — fountain + rose + commands (hapus/auto/screenshot/musik) */
 document.addEventListener('DOMContentLoaded', () => {
   const canvas = document.getElementById('gardenCanvas');
   const ctx = canvas.getContext('2d');
@@ -9,11 +9,15 @@ document.addEventListener('DOMContentLoaded', () => {
   let sizeMultiplier = 1.0;
   let isMouseDown = false;
   let lastX = 0, lastY = 0;
+  let autoInterval = null;
 
   const startOverlay = document.getElementById('startOverlay');
   const startBtn = document.getElementById('startBtn');
   const musicToggle = document.getElementById('musicToggle');
   const bgMusic = document.getElementById('bgMusic');
+  const btnClear = document.getElementById('btnClear');
+  const btnAuto = document.getElementById('btnAuto');
+  const btnShot = document.getElementById('btnShot');
 
   let musicOn = false;
   let musicUnlocked = false;
@@ -69,6 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   window.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.cmd-bar') || e.target.closest('#musicToggle')) return;
     isMouseDown = true;
     lastX = e.clientX;
     lastY = e.clientY;
@@ -81,6 +86,40 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   window.addEventListener('pointerup', () => { isMouseDown = false; });
+
+  // --- Commands ---
+  // Hapus semua
+  btnClear.addEventListener('click', () => {
+    flowers = [];
+    window.particleSystem.particles = [];
+  });
+
+  // Mulai / hentikan hujan otomatis
+  btnAuto.addEventListener('click', () => {
+    if (autoInterval) {
+      clearInterval(autoInterval);
+      autoInterval = null;
+      btnAuto.classList.remove('on');
+      btnAuto.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i><span>Otomatis</span>';
+    } else {
+      btnAuto.classList.add('on');
+      btnAuto.innerHTML = '<i class="fa-solid fa-pause"></i><span>Berhenti</span>';
+      autoInterval = setInterval(() => {
+        const rx = Math.random() * window.innerWidth;
+        const ry = Math.random() * (window.innerHeight * 0.7) + (window.innerHeight * 0.2);
+        plantFlower(rx, ry);
+      }, 300);
+    }
+  });
+
+  // Screenshot
+  btnShot.addEventListener('click', () => {
+    const dataUrl = canvas.toDataURL('image/png');
+    const link = document.createElement('a');
+    link.download = 'SunsetRose-' + Date.now() + '.png';
+    link.href = dataUrl;
+    link.click();
+  });
 
   function animate() {
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
