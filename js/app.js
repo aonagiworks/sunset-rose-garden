@@ -1,4 +1,4 @@
-/* Sunset Rose — Minimal: fountain + rose only */
+/* Sunset Rose — Minimal: fountain + rose only + music toggle */
 document.addEventListener('DOMContentLoaded', () => {
   const canvas = document.getElementById('gardenCanvas');
   const ctx = canvas.getContext('2d');
@@ -9,11 +9,10 @@ document.addEventListener('DOMContentLoaded', () => {
   let sizeMultiplier = 1.0;
   let isMouseDown = false;
   let lastX = 0, lastY = 0;
-  let totalFlowerCount = 0;
 
   const startOverlay = document.getElementById('startOverlay');
   const startBtn = document.getElementById('startBtn');
-  const topBrand = document.getElementById('topBrand');
+  const musicToggle = document.getElementById('musicToggle');
   const bgMusic = document.getElementById('bgMusic');
 
   let musicOn = false;
@@ -22,17 +21,29 @@ document.addEventListener('DOMContentLoaded', () => {
   function startMusic() {
     if (musicOn) return;
     bgMusic.volume = 0.35;
-    bgMusic.play().then(() => musicOn = true).catch(() => {});
+    bgMusic.play().then(() => { musicOn = true; updateMusicIcon(); }).catch(() => {});
+  }
+
+  function updateMusicIcon() {
+    musicToggle.classList.toggle('muted', !musicOn);
+    musicToggle.innerHTML = musicOn
+      ? '<i class="fa-solid fa-volume-high"></i>'
+      : '<i class="fa-solid fa-volume-xmark"></i>';
+  }
+
+  function toggleMusic() {
+    if (!musicOn) startMusic();
+    else { bgMusic.pause(); musicOn = false; updateMusicIcon(); }
   }
 
   function showUI() {
     startOverlay.classList.add('hidden');
-    topBrand.classList.remove('hidden');
     startMusic();
     musicUnlocked = true;
   }
 
   startBtn.addEventListener('click', showUI);
+  musicToggle.addEventListener('click', toggleMusic);
   window.addEventListener('pointerdown', () => { if (!musicUnlocked) showUI(); }, { once: true });
 
   function resizeCanvas() {
@@ -49,7 +60,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const groundY = window.innerHeight + 30;
     const flower = new Flower(x, groundY, targetHeight, activeSpecies, sizeMultiplier);
     flowers.push(flower);
-    totalFlowerCount++;
   }
 
   function handleInteraction(x, y) {

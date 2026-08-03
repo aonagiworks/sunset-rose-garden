@@ -29,20 +29,22 @@
     .sun{position:absolute;left:50%;bottom:3vh;transform:translateX(-50%);width:min(55vmin,380px);height:min(55vmin,380px);z-index:0;border-radius:50%;background:radial-gradient(circle, rgba(255,220,130,0.9) 0%, rgba(255,150,50,0.6) 30%, rgba(255,70,10,0.3) 55%, transparent 72%);filter:blur(5px);animation:sunglow 6s ease-in-out infinite;pointer-events:none;}
     @keyframes sunglow{0%,100%{transform:translateX(-50%) scale(1);opacity:.9;}50%{transform:translateX(-50%) scale(1.06);opacity:1;}}
 
-    /* Start overlay - only UI */
     #startOverlay{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:rgba(18,4,8,.6);backdrop-filter:blur(6px);text-align:center;padding:2rem;transition:opacity .5s ease;}
     #startOverlay.hidden{opacity:0;pointer-events:none;}
     #startOverlay h1{font-family:var(--font-script);font-size:clamp(2.2rem,7vw,3.6rem);color:#ffd9c4;text-shadow:0 0 24px rgba(255,120,60,.6);margin:0;}
     #startOverlay p{font-size:.9rem;color:#f3c4c4;max-width:380px;margin:0;}
     #startBtn{margin-top:.6rem;padding:.9rem 2.2rem;border:none;border-radius:40px;font-family:var(--font-main);font-weight:600;font-size:1rem;color:#fff;background:linear-gradient(135deg,#e0336b,#ff7a3c);cursor:pointer;box-shadow:0 8px 30px rgba(255,80,60,.55);transition:transform .2s ease;}
-    #startBtn:hover{transform:scale(1.02);}
     #startBtn:active{transform:scale(.98);}
 
-    /* Minimal top brand only when not hidden */
-    .top-brand{position:fixed;top:1rem;left:50%;transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:.6rem;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-border);padding:.5rem 1rem;border-radius:30px;box-shadow:0 4px 20px rgba(0,0,0,.35);opacity:1;transition:opacity .4s ease;pointer-events:none;}
-    .top-brand.hidden{opacity:0;pointer-events:none;}
-    .top-brand .icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#ff3b5c,#ff7a3c);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#fff;box-shadow:0 4px 12px rgba(255,94,138,.4);}
-    .top-brand h1{font-family:var(--font-script);font-size:1.5rem;font-weight:500;background:linear-gradient(90deg,#fff6f0,#ffb38a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+    /* Floating music toggle - only command needed */
+    #musicToggle{position:fixed;top:1rem;right:1rem;z-index:50;width:44px;height:44px;border-radius:50%;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-border);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;box-shadow:0 4px 20px rgba(0,0,0,.35);transition:all .3s ease;}
+    #musicToggle:hover{background:rgba(255,94,138,.3);transform:scale(1.05);}
+    #musicToggle.muted{color:#ff4757;}
+
+    /* Brand chip - always visible, subtle */
+    .brand-chip{position:fixed;top:1rem;left:1rem;z-index:15;display:flex;align-items:center;gap:.5rem;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-border);padding:.45rem .9rem;border-radius:30px;box-shadow:0 4px 20px rgba(0,0,0,.35);pointer-events:none;}
+    .brand-chip .icon{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#ff3b5c,#ff7a3c);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;box-shadow:0 4px 12px rgba(255,94,138,.4);}
+    .brand-chip h1{font-family:var(--font-script);font-size:1.3rem;font-weight:500;background:linear-gradient(90deg,#fff6f0,#ffb38a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
   </style>
 </head>
 <body>
@@ -55,10 +57,12 @@
     <button id="startBtn">🌹 Mulai Air Terjun</button>
   </div>
 
-  <div class="top-brand" id="topBrand">
+  <div class="brand-chip">
     <div class="icon"><i class="fa-solid fa-heart"></i></div>
     <h1>Sunset Rose</h1>
   </div>
+
+  <button id="musicToggle" title="Play/Pause About You"><i class="fa-solid fa-volume-high"></i></button>
 
   <audio id="bgMusic" src="music/about-you.mp3" loop preload="auto"></audio>
 
