@@ -4,180 +4,62 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Sunset Rose — Air Terjun Mawar</title>
-  <meta name="description" content="Air terjun mawar merah di sore hari romantis — interaktif & relaksasi.">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
   <style>
-    :root {
+    :root{
       --accent:#ff5e8a;
-      --accent-glow:rgba(255,94,138,0.45);
-      --glass:rgba(40,8,22,0.62);
-      --glass-border:rgba(255,180,150,0.22);
+      --glass:rgba(30,6,14,0.55);
+      --glass-border:rgba(255,160,130,0.18);
       --text:#ffeef2;
-      --muted:#e8b4b0;
       --font-main:'Outfit',sans-serif;
       --font-script:'Great Vibes',cursive;
     }
     *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;}
-    html,body{width:100%;height:100%;overflow:hidden;font-family:var(--font-main);background:#20060e;color:var(--text);}
+    html,body{width:100%;height:100%;overflow:hidden;font-family:var(--font-main);background:#1a040c;color:var(--text);}
     body{
       background:
         radial-gradient(circle at 22% 78%, rgba(255,120,40,0.55) 0%, rgba(255,60,90,0.28) 26%, transparent 55%),
         radial-gradient(circle at 72% 62%, rgba(255,90,40,0.45) 0%, rgba(180,30,70,0.22) 30%, transparent 58%),
         linear-gradient(to top, #3d070f 0%, #2b0516 34%, #1a0320 68%, #12021f 100%);
     }
-
     #gardenCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;cursor:crosshair;touch-action:none;}
-
-    .sun{
-      position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);
-      width:min(60vmin,420px);height:min(60vmin,420px);z-index:0;
-      border-radius:50%;
-      background:radial-gradient(circle, rgba(255,220,130,0.95) 0%, rgba(255,150,50,0.65) 30%, rgba(255,70,10,0.35) 55%, transparent 72%);
-      filter:blur(6px);
-      animation:sunglow 6s ease-in-out infinite;
-      pointer-events:none;
-    }
+    .sun{position:absolute;left:50%;bottom:3vh;transform:translateX(-50%);width:min(55vmin,380px);height:min(55vmin,380px);z-index:0;border-radius:50%;background:radial-gradient(circle, rgba(255,220,130,0.9) 0%, rgba(255,150,50,0.6) 30%, rgba(255,70,10,0.3) 55%, transparent 72%);filter:blur(5px);animation:sunglow 6s ease-in-out infinite;pointer-events:none;}
     @keyframes sunglow{0%,100%{transform:translateX(-50%) scale(1);opacity:.9;}50%{transform:translateX(-50%) scale(1.06);opacity:1;}}
 
-    .ui-overlay{position:absolute;inset:0;z-index:10;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:1.1rem;transition:opacity .4s ease,transform .4s ease;}
-    .ui-overlay.hidden-ui{opacity:0;pointer-events:none!important;transform:scale(.98);}
-    .header-bar,.control-panel,.hint-bar{pointer-events:auto;}
+    /* Start overlay - only UI */
+    #startOverlay{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:rgba(18,4,8,.6);backdrop-filter:blur(6px);text-align:center;padding:2rem;transition:opacity .5s ease;}
+    #startOverlay.hidden{opacity:0;pointer-events:none;}
+    #startOverlay h1{font-family:var(--font-script);font-size:clamp(2.2rem,7vw,3.6rem);color:#ffd9c4;text-shadow:0 0 24px rgba(255,120,60,.6);margin:0;}
+    #startOverlay p{font-size:.9rem;color:#f3c4c4;max-width:380px;margin:0;}
+    #startBtn{margin-top:.6rem;padding:.9rem 2.2rem;border:none;border-radius:40px;font-family:var(--font-main);font-weight:600;font-size:1rem;color:#fff;background:linear-gradient(135deg,#e0336b,#ff7a3c);cursor:pointer;box-shadow:0 8px 30px rgba(255,80,60,.55);transition:transform .2s ease;}
+    #startBtn:hover{transform:scale(1.02);}
+    #startBtn:active{transform:scale(.98);}
 
-    .header-bar{display:flex;justify-content:space-between;align-items:center;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);padding:.6rem 1.1rem;border-radius:20px;box-shadow:0 8px 32px rgba(0,0,0,.4);}
-    .brand{display:flex;align-items:center;gap:.7rem;}
-    .brand-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff3b5c,#ff7a3c);display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;box-shadow:0 4px 15px var(--accent-glow);}
-    .brand-title h1{font-family:var(--font-script);font-size:1.7rem;font-weight:500;background:linear-gradient(90deg,#fff6f0,#ffb38a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
-    .top-actions{display:flex;align-items:center;gap:.5rem;}
-    .btn-pill{background:rgba(255,255,255,.09);border:1px solid var(--glass-border);color:var(--text);padding:.5rem .9rem;border-radius:30px;font-family:var(--font-main);font-size:.78rem;font-weight:500;display:flex;align-items:center;gap:.4rem;cursor:pointer;transition:all .25s cubic-bezier(.2,.8,.2,1);}
-    .btn-pill:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);}
-    .btn-glow{background:linear-gradient(135deg,#e0336b,#ff7a3c);border:none;box-shadow:0 4px 18px rgba(255,80,60,.5);}
-    .btn-icon{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--glass-border);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.95rem;transition:all .25s ease;}
-    .btn-icon:hover{background:rgba(255,255,255,.2);transform:scale(1.08);}
-    .btn-icon.muted{color:#ff4757;}
-
-    .btn-show-ui{position:absolute;top:1.1rem;right:1.1rem;z-index:20;width:44px;height:44px;border-radius:50%;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--glass-border);color:var(--text);font-size:1.1rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;transition:all .3s ease;}
-    .btn-show-ui.hidden{display:none;}
-    .btn-show-ui:hover{background:rgba(255,94,138,.3);}
-
-    .control-panel{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);padding:.9rem 1.2rem;border-radius:24px;display:flex;flex-direction:column;gap:.8rem;box-shadow:0 12px 40px rgba(0,0,0,.5);max-width:700px;margin:0 auto;width:100%;}
-    .panel-section{display:flex;flex-direction:column;gap:.45rem;}
-    .section-label{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted,#e8b4b0);font-weight:600;display:flex;align-items:center;gap:.35rem;}
-    .mode-selector{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;}
-    .mode-btn{background:rgba(255,255,255,.04);border:1px solid var(--glass-border);padding:.55rem;border-radius:14px;color:#f3c4c4;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.4rem;font-size:.78rem;font-family:var(--font-main);transition:all .25s ease;}
-    .mode-btn:hover{background:rgba(255,255,255,.1);color:#fff;}
-    .mode-btn.active{background:linear-gradient(135deg,rgba(224,51,107,.32),rgba(255,122,60,.3));border-color:var(--accent);color:#fff;box-shadow:0 0 15px rgba(255,80,80,.25);}
-    .flower-selector{display:flex;flex-wrap:wrap;gap:.4rem;}
-    .flower-chip{background:rgba(255,255,255,.05);border:1px solid var(--glass-border);padding:.35rem .75rem;border-radius:20px;color:#f3c4c4;font-size:.75rem;cursor:pointer;display:flex;align-items:center;gap:.4rem;transition:all .2s ease;}
-    .flower-chip:hover{background:rgba(255,255,255,.12);color:#fff;transform:translateY(-1px);}
-    .flower-chip.active{background:rgba(255,255,255,.18);border-color:var(--accent);color:#fff;box-shadow:0 0 10px rgba(255,80,80,.3);}
-    .chip-color{width:11px;height:11px;border-radius:50%;display:inline-block;box-shadow:0 0 6px rgba(255,255,255,.5);}
-    .horizontal-controls{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;align-items:center;}
-    .control-group{display:flex;flex-direction:column;gap:.25rem;}
-    .control-group label{font-size:.7rem;color:var(--text-muted,#e8b4a0);display:flex;align-items:center;gap:.35rem;}
-    input[type="range"]{-webkit-appearance:none;width:100%;height:5px;border-radius:3px;background:rgba(255,255,255,.18);outline:none;}
-    input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);cursor:pointer;transition:transform .15s ease;}
-    input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.25);}
-
-    .hint-bar{display:flex;justify-content:space-between;align-items:center;background:rgba(30,6,12,.5);backdrop-filter:blur(10px);border:1px solid var(--glass-border);padding:.5rem 1rem;border-radius:30px;font-size:.75rem;color:#f0b9b4;max-width:600px;margin:0 auto;width:100%;}
-    .hint-bar i{color:var(--accent);}
-    .flower-count-badge{background:rgba(255,255,255,.1);padding:.2rem .65rem;border-radius:12px;color:#fff;font-weight:600;font-size:.72rem;}
-
-    @media (max-width:640px){
-      .mode-selector{grid-template-columns:repeat(2,1fr);}
-      .horizontal-controls{grid-template-columns:1fr;}
-      .brand-title h1{font-size:1.4rem;}
-      .header-bar{padding:.5rem .8rem;}
-      .control-panel{padding:.7rem .9rem;}
-      .btn-pill span{display:none;}
-    }
-    @media (max-width:380px){
-      .ui-overlay{padding:.8rem;}
-      .brand-icon{width:34px;height:34px;font-size:1.1rem;}
-      .btn-pill{padding:.45rem .7rem;font-size:.7rem;}
-      .btn-icon{width:34px;height:34px;}
-      .section-label{font-size:.65rem;}
-      .hint-bar{font-size:.7rem;padding:.45rem .8rem;}
-    }
-    @media (max-height:580px){
-      .control-panel{max-height:55vh;overflow:auto;}
-      .ui-overlay{padding:.7rem;}
-    }
+    /* Minimal top brand only when not hidden */
+    .top-brand{position:fixed;top:1rem;left:50%;transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:.6rem;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-border);padding:.5rem 1rem;border-radius:30px;box-shadow:0 4px 20px rgba(0,0,0,.35);opacity:1;transition:opacity .4s ease;pointer-events:none;}
+    .top-brand.hidden{opacity:0;pointer-events:none;}
+    .top-brand .icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#ff3b5c,#ff7a3c);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#fff;box-shadow:0 4px 12px rgba(255,94,138,.4);}
+    .top-brand h1{font-family:var(--font-script);font-size:1.5rem;font-weight:500;background:linear-gradient(90deg,#fff6f0,#ffb38a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
   </style>
 </head>
-<body class="theme-sunset">
+<body>
   <div class="sun"></div>
   <canvas id="gardenCanvas"></canvas>
 
-  <div id="uiOverlay" class="ui-overlay">
-    <header class="header-bar">
-      <div class="brand">
-        <div class="brand-icon"><i class="fa-solid fa-heart"></i></div>
-        <div class="brand-title"><h1>Sunset Rose</h1></div>
-      </div>
-      <div class="top-actions">
-        <button id="btnAutoMeadow" class="btn-pill" title="Air Terjun Otomatis"><i class="fa-solid fa-wand-magic-sparkles"></i> <span>Auto</span></button>
-        <button id="btnClearCanvas" class="btn-pill btn-secondary" title="Bersihkan"><i class="fa-solid fa-rotate-left"></i> <span>Clear</span></button>
-        <button id="btnScreenshot" class="btn-pill btn-glow" title="Simpan Wallpaper"><i class="fa-solid fa-camera"></i></button>
-        <button id="btnAudioToggle" class="btn-icon" title="Suara Mekar"><i class="fa-solid fa-volume-high"></i></button>
-        <button id="btnHideUI" class="btn-icon" title="Sembunyikan UI"><i class="fa-solid fa-expand"></i></button>
-      </div>
-    </header>
-
-    <div class="control-panel">
-      <div class="panel-section">
-        <span class="section-label"><i class="fa-solid fa-hand-pointer"></i> Mode</span>
-        <div class="mode-selector">
-          <button class="mode-btn" data-mode="click"><i class="fa-solid fa-hand-sparkles"></i><span>Sentuh</span></button>
-          <button class="mode-btn" data-mode="drag"><i class="fa-solid fa-paint-brush"></i><span>Kuas</span></button>
-          <button class="mode-btn active" data-mode="fountain"><i class="fa-solid fa-water"></i><span>Air Terjun</span></button>
-          <button class="mode-btn" data-mode="dandelion"><i class="fa-solid fa-wind"></i><span>Benih</span></button>
-        </div>
-      </div>
-
-      <div class="panel-section">
-        <span class="section-label"><i class="fa-solid fa-spa"></i> Bunga</span>
-        <div class="flower-selector">
-          <button class="flower-chip" data-flower="sakura"><span class="chip-color" style="background:#ffb7c5"></span><span>Sakura</span></button>
-          <button class="flower-chip active" data-flower="rose"><span class="chip-color" style="background:#ff2a5f"></span><span>Mawar Merah</span></button>
-          <button class="flower-chip" data-flower="lotus"><span class="chip-color" style="background:#ff70a6"></span><span>Teratai</span></button>
-          <button class="flower-chip" data-flower="lavender"><span class="chip-color" style="background:#c77dff"></span><span>Lavender</span></button>
-        </div>
-      </div>
-
-      <div class="panel-section horizontal-controls">
-        <div class="control-group">
-          <label for="windSlider"><i class="fa-solid fa-wind"></i> Angin</label>
-          <input type="range" id="windSlider" min="0" max="100" value="45">
-        </div>
-        <div class="control-group">
-          <label for="sizeSlider"><i class="fa-solid fa-maximize"></i> Ukuran</label>
-          <input type="range" id="sizeSlider" min="50" max="180" value="100">
-        </div>
-      </div>
-    </div>
-
-    <div class="hint-bar" id="hintBar">
-      <i class="fa-solid fa-circle-info"></i>
-      <span id="hintText">Tahan lalu geser — air terjun mawar merah!</span>
-      <div class="flower-count-badge"><i class="fa-solid fa-spa"></i> Bunga: <span id="flowerCount">0</span></div>
-    </div>
+  <div id="startOverlay">
+    <h1>Sunset Rose</h1>
+    <p>Hujan mawar merah di bawah langit senja. Lagu <b>About You</b> nyala otomatis.</p>
+    <button id="startBtn">🌹 Mulai Air Terjun</button>
   </div>
 
-  <button id="btnShowUI" class="btn-show-ui hidden"><i class="fa-solid fa-sliders"></i></button>
-
-  <!-- Start overlay + local audio -->
-  <div id="startOverlay" style="position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:rgba(20,4,10,.55);backdrop-filter:blur(6px);text-align:center;padding:2rem;transition:opacity .5s ease;">
-    <div style="font-family:var(--font-script);font-size:clamp(2.2rem,7vw,3.6rem);color:#ffd9c4;text-shadow:0 0 24px rgba(255,120,60,.6);">Sunset Rose</div>
-    <div style="font-size:.9rem;color:#f3c4c4;max-width:400px;">Hujan mawar merah di bawah langit senja. Lagu <b>About You</b> nyala otomatis.</div>
-    <button id="startBtn" style="margin-top:.6rem;padding:.9rem 2.2rem;border:none;border-radius:40px;font-family:var(--font-main);font-weight:600;font-size:1rem;color:#fff;background:linear-gradient(135deg,#e0336b,#ff7a3c);cursor:pointer;box-shadow:0 8px 30px rgba(255,80,60,.55);transition:transform .2s ease;">🌹 Mulai Air Terjun</button>
+  <div class="top-brand" id="topBrand">
+    <div class="icon"><i class="fa-solid fa-heart"></i></div>
+    <h1>Sunset Rose</h1>
   </div>
 
-  <!-- Local audio -->
   <audio id="bgMusic" src="music/about-you.mp3" loop preload="auto"></audio>
 
   <script src="js/audio.js"></script>
